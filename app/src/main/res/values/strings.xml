@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">LectionsAppZMSh</string>
+
+    <!-- Расписание -->
+    <string name="schedule_loading">Загружаем расписание…</string>
+    <string name="schedule_loading_error">Не удалось загрузить расписание.\nПовтори попытку кнопкой ↻ вверху.</string>
+    <string name="schedule_update_error">Не удалось обновить. Показано сохранённое расписание.</string>
+    <string name="schedule_empty">Расписание пока пустое</string>
+    <string name="schedule_day_empty">В этот день мероприятий нет</string>
+
+    <!-- Мероприятия -->
+    <string name="schedule_event_description">Описание</string>
+    <string name="schedule_event_ongoing">Идёт сейчас</string>
+    <string name="schedule_event_time_range">%1$s – %2$s</string>
+
+    <!-- Календарь -->
+    <string name="schedule_day_number">%1$02d</string>
+
+    <string-array name="schedule_weekdays">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Вс</item>
+    </string-array>
+</resources>
