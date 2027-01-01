@@ -6,8 +6,6 @@ import kotlinx.datetime.LocalDate
 fun ScheduleUiState.startLoading() : ScheduleUiState = copy(isLoading = true, error = null)
 
 fun ScheduleUiState.updateSchedule(response : List<ScheduleDay>) : ScheduleUiState = copy(
-    isLoading = false,
-    error = null,
     daysSchedule = response,
     selectedDate = when {
         response.any { it.date == selectedDate } -> selectedDate

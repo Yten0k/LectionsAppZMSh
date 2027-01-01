@@ -4,7 +4,7 @@ import com.yten0chek.lectionsappzmsh.core.presentation.base.BaseViewModel
 import com.yten0chek.lectionsappzmsh.core.presentation.launch
 import com.yten0chek.lectionsappzmsh.feature.schedule.domain.repository.ScheduleRepository
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable.isActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.LocalDate
@@ -43,7 +43,7 @@ class ScheduleViewModel(
 
     private fun observeEvent() {
         launch(onError = { e ->
-            mutableState.update { it.endFailLoading(e) }
+            mutableState.update { it.setError(e) }
         }) {
             while (isActive) {
                 updateTime()
@@ -91,7 +91,7 @@ class ScheduleViewModel(
 
         mutableState.update { it.startLoading() }
 
-        launch(onError = { error ->
+        refreshJob = launch(onError = { error ->
             mutableState.update { it.endFailLoading(error) }
         }) {
             repository.updateSchedule()
