@@ -16,7 +16,7 @@ import kotlinx.datetime.toLocalTime
 import java.util.Locale.getDefault
 import kotlin.Boolean
 
-fun Event.toDto() : EventDto = EventDto(
+fun Event.toDto(): EventDto = EventDto(
     id = id,
     title = title,
     description = description,
@@ -56,15 +56,15 @@ fun ScheduleDayDto.toDomain() = ScheduleDay(
 
 fun RemoteSpeakerDto.toDto() = SpeakerDto(name = name, credentials = credentials)
 
-fun RemoteEventDto.toDto(date : String) = EventDto(
+fun RemoteEventDto.toDto(date: String) = EventDto(
     id = "${date}_$documentId",
     title = title,
     description = description,
     speaker = speaker?.toDto(),
     startTime = LocalTime.parse(start),
     endTime = end?.let { LocalTime.parse(it) },
-    isNotifiable = isDefault(title, id, speaker!=null, false),
-    isLocked = isDefault(title, id, speaker!=null, true),
+    isNotifiable = isDefault(title, id, speaker != null, false),
+    isLocked = isDefault(title, id, speaker != null, true),
     isAfterMidnight = isAfterMidnight
 )
 
@@ -96,8 +96,8 @@ fun List<ScheduleDayDto>.mergeWithOldSchedule(
     }
 }
 
-fun isDefault(name: String, id: Long, haveSpeaker : Boolean, isNotifiable: Boolean) : Boolean =
-    when{
+fun isDefault(name: String, id: Long, haveSpeaker: Boolean, isNotifiable: Boolean): Boolean =
+    when {
         haveSpeaker -> true
         name.lowercase().contains("отбой") || id == 70L -> true
         !isNotifiable -> false
@@ -107,3 +107,20 @@ fun isDefault(name: String, id: Long, haveSpeaker : Boolean, isNotifiable: Boole
 
         else -> false
     }
+
+fun List<ScheduleDayDto>.validateSchedule() {
+    val dates = mutableSetOf<LocalDate>()
+    val eventIds = mutableSetOf<String>()
+
+    for (day in this) {
+        require(dates.add(day.date)) {
+            "Повторяющаяся дата: ${day.date}"
+        }
+
+        for (event in day.events) {
+            require(eventIds.add(event.id)) {
+                "Повторяющийся ID мероприятия: ${event.id}"
+            }
+        }
+    }
+}

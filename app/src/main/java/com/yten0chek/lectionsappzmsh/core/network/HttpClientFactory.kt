@@ -5,6 +5,7 @@ import io.ktor.client.plugins.HttpTimeout
 
 object HttpClientFactory {
     fun create(): HttpClient = HttpClient {
+        followRedirects = false
         install(HttpTimeout) {
             requestTimeoutMillis = 15_000
             connectTimeoutMillis = 10_000

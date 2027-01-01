@@ -3,6 +3,7 @@ package com.yten0chek.lectionsappzmsh.feature.schedule.presentation
 import com.yten0chek.lectionsappzmsh.core.presentation.base.BaseViewModel
 import com.yten0chek.lectionsappzmsh.core.presentation.launch
 import com.yten0chek.lectionsappzmsh.feature.schedule.domain.repository.ScheduleRepository
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
@@ -18,19 +19,23 @@ class ScheduleViewModel(
     private val repository: ScheduleRepository
 ) : BaseViewModel<ScheduleUiState, ScheduleUiAction>() {
 
+    private var refreshJob: Job? = null
+    private var observeScheduleJob: Job? = null
+
     init {
-        observeSchedule()
         refresh()
         observeEvent()
     }
 
     private fun observeSchedule() {
-        launch(onError = { e ->
-            mutableState.update { it.endFailLoading(e) }
+        if(observeScheduleJob?.isActive == true) return
+
+        observeScheduleJob = launch(onError = { e ->
+            mutableState.update { it.setError(e) }
         }) {
             repository.getSchedule().collect { days ->
                 mutableState.update { state ->
-                    state.endSuccessLoading(days)
+                    state.updateSchedule(days)
                 }
             }
         }
@@ -80,6 +85,10 @@ class ScheduleViewModel(
     }
 
     private fun refresh() {
+        if(refreshJob?.isActive == true) return
+
+        observeSchedule()
+
         mutableState.update { it.startLoading() }
 
         launch(onError = { error ->

@@ -5,6 +5,7 @@ import com.yten0chek.lectionsappzmsh.feature.schedule.data.local.ScheduleLocalDa
 import com.yten0chek.lectionsappzmsh.feature.schedule.data.mapper.mergeWithOldSchedule
 import com.yten0chek.lectionsappzmsh.feature.schedule.data.mapper.toDomain
 import com.yten0chek.lectionsappzmsh.feature.schedule.data.mapper.toDto
+import com.yten0chek.lectionsappzmsh.feature.schedule.data.mapper.validateSchedule
 import com.yten0chek.lectionsappzmsh.feature.schedule.data.remote.ScheduleRemoteDataSource
 import com.yten0chek.lectionsappzmsh.feature.schedule.data.remote.dto.RemoteScheduleDayDto
 import com.yten0chek.lectionsappzmsh.feature.schedule.domain.model.ScheduleDay
@@ -28,6 +29,7 @@ class ScheduleRepositoryImpl(
 
     override suspend fun updateSchedule() {
         val newSchedule = remote.getSchedule().map { it.toDto() }
+        newSchedule.validateSchedule()
         val oldSchedule = local.getSchedule().first()
 
         local.putSchedule(

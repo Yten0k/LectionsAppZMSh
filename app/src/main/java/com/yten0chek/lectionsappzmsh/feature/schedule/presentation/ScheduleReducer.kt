@@ -5,13 +5,20 @@ import kotlinx.datetime.LocalDate
 
 fun ScheduleUiState.startLoading() : ScheduleUiState = copy(isLoading = true, error = null)
 
-fun ScheduleUiState.endSuccessLoading(response : List<ScheduleDay>) : ScheduleUiState = copy(
+fun ScheduleUiState.updateSchedule(response : List<ScheduleDay>) : ScheduleUiState = copy(
     isLoading = false,
     error = null,
     daysSchedule = response,
+    selectedDate = when {
+        response.any { it.date == selectedDate } -> selectedDate
+        response.any { it.date == currentDate } -> currentDate
+        else -> response.firstOrNull()?.date ?: currentDate
+    }
 )
 
 fun ScheduleUiState.endFailLoading(error: Throwable) : ScheduleUiState = copy(isLoading = false, error = error.toString())
+
+fun ScheduleUiState.setError(error: Throwable) : ScheduleUiState = copy(error = error.toString())
 
 fun ScheduleUiState.selectDay(day : LocalDate) : ScheduleUiState = copy(selectedDate = day)
 

@@ -127,13 +127,15 @@ fun ScheduleScreen(
                         )
                     }
                 } else {
-                    SchedulePages(
-                        state = state,
-                        dates = dates,
-                        selected = selected,
-                        onAction = onAction,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    key(dates) {
+                        SchedulePages(
+                            state = state,
+                            dates = dates,
+                            selected = selected,
+                            onAction = onAction,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                 }
             }
         }
@@ -317,7 +319,6 @@ private fun SchedulePages(
     val currentOnAction by rememberUpdatedState(onAction)
 
     LaunchedEffect(pager, dates, selected) {
-        // Нажатие в календаре меняет selected. Не отправляем промежуточные страницы обратно.
         if (pager.currentPage != selected) pager.animateScrollToPage(selected)
         snapshotFlow { pager.settledPage }.collect { page ->
             if (page != selected && page in dates.indices) {
